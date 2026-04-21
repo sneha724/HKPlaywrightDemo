@@ -9,6 +9,7 @@ export class LoginPage {
   readonly submitButton: Locator;
   readonly successMessage: Locator;
   readonly logoutButton: Locator;
+  readonly Practice: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -17,6 +18,8 @@ export class LoginPage {
     this.submitButton = page.locator('#submit');
     this.successMessage = page.locator('.post-title'); // "Logged In Successfully"
     this.logoutButton = page.getByRole('link', { name: 'Log out' });
+    this.Practice = page.getByRole('link', { name: 'Practice', exact: true });
+
   }
 
   async goto() {
@@ -46,6 +49,9 @@ export class LoginPage {
     await this.logoutButton.click();
     console.log("Logout Successfully!")
   }
+async navigateToPractice() {
+  await this.Practice.click();
+  console.log("Navigated to Practice Page!")
 
-
+}
 }
